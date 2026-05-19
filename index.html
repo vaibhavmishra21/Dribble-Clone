@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dribbble Clone</title>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+    body{
+      background:white;
+      color:#111;
+    }
+    .navbar{
+      height:80px;
+      padding:0 40px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      font-size:14px;
+    }
+    .nav-left{
+      display:flex;
+      align-items:center;
+      gap:30px;
+      font-weight:700;
+    }
+    .nav-left img{
+      width:90px;
+      margin-right:20px;
+    }
+    .nav-left a{
+      text-decoration:none;
+      color:#111;
+      padding-top:12px;
+      transition:.25s;
+    }
+    .nav-left a:hover{
+      color:#ea4c89;
+    }
+    .nav-right button{
+      margin-top:12px;
+      border:0;
+      border-radius:50px;
+      padding:12px 18px;
+      font-weight:700;
+      background:white;
+      cursor:pointer;
+      transition:.25s;
+    }
+    .nav-right .login{
+      background:#000;
+      color:white;
+      padding:12px 22px;
+    }
+    .nav-right button:hover{
+      transform:translateY(-2px);
+      box-shadow:0 8px 20px rgba(0,0,0,.12);
+    }
+    .hero{
+      text-align:center;
+      line-height:1.05;
+    }
+    .hero h1{
+      margin-top:48px;
+      font-family:Georgia, 'Times New Roman', serif;
+      font-size:9.5vh;
+      font-weight:500;
+    }
+    .hero p{
+      margin-top:20px;
+      font-size:20px;
+      line-height:1.45;
+    }
+    .search-box{
+      width:50%;
+      height:60px;
+      margin:28px auto 0;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      background:#f3f3f6;
+      border-radius:50px;
+      transition:.25s;
+    }
+    .search-box:hover{
+      background:white;
+      box-shadow:0 0 0 1px #eee, 0 8px 30px rgba(0,0,0,.08);
+    }
+    .search-box input{
+      width:78%;
+      height:100%;
+      border:0;
+      outline:0;
+      background:transparent;
+      border-radius:50px;
+      padding:0 24px;
+      font-size:16px;
+    }
+    .search-right{
+      display:flex;
+      align-items:center;
+      gap:16px;
+      padding-right:12px;
+      font-size:18px;
+      font-weight:700;
+    }
+    .search-icon{
+      background:#ec5e95;
+      color:white;
+      border-radius:50%;
+      padding:11px 12px;
+      cursor:pointer;
+      transition:.25s;
+    }
+    .search-icon:hover{
+      background:#d83f80;
+      transform:scale(1.08);
+    }
+    .trending{
+      margin-top:28px;
+      display:flex;
+      justify-content:center;
+      gap:16px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+    .trending span{
+      padding:7px 17px;
+      border-radius:50px;
+      background:#f3f3f6;
+      font-size:14px;
+      transition:.25s;
+    }
+    .trending .heading{
+      color:#a1a1aa;
+      background:white;
+      font-size:16px;
+    }
+    .trending span:hover{
+      background:white;
+      box-shadow:0 4px 16px rgba(0,0,0,.1);
+      transform:translateY(-2px);
+    }
+    .menu-line{
+      margin-top:80px;
+      padding:0 60px;
+      display:grid;
+      grid-template-columns:130px 1fr 130px;
+      align-items:start;
+      text-transform:capitalize;
+      font-weight:700;
+      font-size:16px;
+    }
+    .center-menu{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap:34px;
+      flex-wrap:nowrap;
+    }
+    .menu-line span,
+    .menu-line button{
+      cursor:pointer;
+      transition:.25s;
+      white-space:nowrap;
+      word-break:keep-all;
+    }
+    .menu-line span:hover,
+    .menu-line button:hover{
+      color:#ea4c89;
+    }
+    .drop-box{
+      position:relative;
+    }
+    .drop-btn{
+      background:white;
+      color:#111;
+      border:1px solid #a1a1aa;
+      font-size:16px;
+      font-weight:400;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+    .popular{
+      border-radius:12px;
+      padding:12px 15px;
+      min-width:120px;
+      text-align:left;
+    }
+    .discover{
+      background:#f3f3f6;
+      border-radius:50px;
+      padding:7px 16px;
+    }
+    .filter{
+      border-radius:50px;
+      padding:12px 18px;
+      min-width:120px;
+      text-align:center;
+      font-size:14px;
+    }
+    .filter-box{
+      justify-self:end;
+    }
+    .drop-menu{
+      width:155px;
+      position:absolute;
+      top:52px;
+      left:0;
+      background:white;
+      border:1px solid #e4e4e7;
+      border-radius:12px;
+      box-shadow:0 12px 35px rgba(0,0,0,.12);
+      padding:8px;
+      opacity:0;
+      pointer-events:none;
+      transform:translateY(10px);
+      transition:.25s;
+      z-index:10;
+    }
+    .filter-box .drop-menu{
+      left:auto;
+      right:0;
+    }
+    .drop-box:hover .drop-menu{
+      opacity:1;
+      pointer-events:auto;
+      transform:translateY(0);
+    }
+    .drop-menu p{
+      padding:9px 10px;
+      border-radius:8px;
+      font-size:14px;
+      font-weight:500;
+      color:#52525b;
+    }
+    .drop-menu p:hover{
+      background:#f3f3f6;
+      color:#ea4c89;
+    }
+    .cards{
+      width:100%;
+      display:grid;
+      grid-template-columns:repeat(4, 1fr);
+      gap:0 42px;
+      padding:62px 90px 0;
+    }
+    .card{
+      min-width:0;
+      margin-bottom:-44px;
+    }
+    .card-pic{
+      height:355px;
+      max-height:38vh;
+      position:relative;
+      overflow:hidden;
+      border-radius:12px;
+      background:#eee;
+    }
+    .card-pic img,
+    .card-pic video{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      border-radius:12px;
+      transition:.35s;
+    }
+    .card:hover .card-pic img,
+    .card:hover .card-pic video{
+      transform:scale(1.04);
+    }
+    .bottom{
+      width:100%;
+      height:40%;
+      position:absolute;
+      left:0;
+      bottom:-40%;
+      padding:25px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      color:white;
+      background:linear-gradient(transparent, black);
+      transition:all cubic-bezier(.19,1,.22,1) 1s;
+    }
+    .card-pic:hover .bottom{
+      bottom:0;
+    }
+    .bottom h3{
+      font-size:16px;
+      font-weight:700;
+    }
+    .bottom i{
+      padding:14px;
+      color:black;
+      background:white;
+      border-radius:50%;
+      margin-left:8px;
+      cursor:pointer;
+      transition:.25s;
+    }
+    .bottom i:hover{
+      color:#ec5e95;
+      transform:scale(1.08);
+    }
+    .card-info{
+      height:28px;
+      padding-top:8px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:8px;
+    }
+    .designer{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      min-width:0;
+    }
+    .designer img{
+      width:25px;
+      height:25px;
+      border-radius:50%;
+    }
+    .designer h4{
+      font-size:14px;
+      font-weight:700;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      max-width:140px;
+    }
+    .tag{
+      background:#a1a1aa;
+      color:white;
+      font-size:12px;
+      font-weight:700;
+      padding:1px 4px;
+    }
+    .stats{
+      font-size:14px;
+      white-space:nowrap;
+    }
+    .stats i{
+      color:#a1a1aa;
+      font-size:16px;
+      padding-left:8px;
+      transition:.25s;
+    }
+    .stats .heart:hover{
+      color:#db2777;
+    }
+    .signup{
+      margin:40px auto -20px;
+      text-align:center;
+      position:relative;
+      z-index:5;
+    }
+    .signup button{
+      border:0;
+      background:#111;
+      color:white;
+      border-radius:50px;
+      padding:15px 25px;
+      font-weight:700;
+      cursor:pointer;
+      transition:.25s;
+    }
+    .signup button:hover{
+      background:#ea4c89;
+      transform:translateY(-2px);
+    }
+    .slider{
+      width:100%;
+      overflow:hidden;
+      white-space:nowrap;
+      padding:70px 0 65px;
+    }
+    .logo-row{
+      display:inline-block;
+      animation:scroll 20s linear infinite;
+    }
+    .slider:hover .logo-row{
+      animation-play-state:paused;
+    }
+    .logo-row img{
+      display:inline;
+      width:10%;
+      height:auto;
+      max-height:50px;
+      margin:0 40px;
+      vertical-align:middle;
+      transition:.25s;
+    }
+    .logo-row img:hover{
+      transform:scale(1.08);
+    }
+    @keyframes scroll{
+      from{transform:translateX(0);}
+      to{transform:translateX(-100%);}
+    }
+    footer{
+      padding:25px 60px 35px;
+    }
+    .footer-top{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:28px;
+      font-weight:700;
+      font-size:15px;
+      flex-wrap:wrap;
+    }
+    .footer-top img{
+      width:120px;
+      margin-right:20px;
+      padding-bottom:16px;
+    }
+    .footer-top a{
+      color:#111;
+      text-decoration:none;
+      transition:.25s;
+    }
+    .footer-bottom a{
+      color:#71717a;
+      text-decoration:none;
+      transition:.25s;
+    }
+    .footer-top a:hover,
+    .footer-bottom a:hover{
+      color:#ea4c89;
+    }
+    .footer-bottom{
+      display:flex;
+      justify-content:space-between;
+      gap:20px;
+      margin-top:45px;
+      color:#71717a;
+      font-size:14px;
+      flex-wrap:wrap;
+    }
+    .footer-bottom div{
+      display:flex;
+      gap:18px;
+      flex-wrap:wrap;
+    }
+    @media (max-width:1000px){
+      .cards{
+        grid-template-columns:repeat(2, 1fr);
+      }
+      .search-box{
+        width:75%;
+      }
+      .menu-line{
+        grid-template-columns:1fr;
+        gap:18px;
+        padding:0 25px;
+      }
+      .center-menu{
+        justify-content:flex-start;
+        flex-wrap:wrap;
+      }
+      .filter-box{
+        justify-self:start;
+      }
+    }
+    @media (max-width:650px){
+      .navbar{
+        height:auto;
+        padding:20px;
+        align-items:flex-start;
+        gap:18px;
+      }
+      .nav-left{
+        gap:14px;
+        flex-wrap:wrap;
+      }
+      .nav-left img{
+        width:85px;
+      }
+      .hero h1{
+        font-size:48px;
+      }
+      .hero p{
+        font-size:17px;
+        padding:0 18px;
+      }
+      .search-box{
+        width:90%;
+      }
+      .cards{
+        grid-template-columns:1fr;
+        padding:28px 20px 0;
+        gap:28px;
+      }
+      .card{
+        margin-bottom:0;
+      }
+      .card-pic{
+        height:255px;
+      }
+      .menu-line{
+        margin-top:50px;
+        gap:16px;
+      }
+      .logo-row img{
+        width:26%;
+        margin:0 25px;
+      }
+      footer{
+        padding:25px 20px 35px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+  <div class="nav-left">
+    <img src="https://imgs.search.brave.com/tzqnRkMQpFVWf-c1-1PAf9NfEGmYTLBsnj2I_GlTsz4/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9sb2dv/cy13b3JsZC5uZXQv/d3AtY29udGVudC91/cGxvYWRzLzIwMjMv/MDkvRHJpYmJibGUt/TG9nby01MDB4Mjgx/LnBuZw" alt="">
+    <a href="#">Explore <i class="ri-arrow-down-s-line"></i></a>
+    <a href="#">Hire a Designer <i class="ri-arrow-down-s-line"></i></a>     
+    <a href="#">Find Jobs</a>
+    <a href="#">Blog</a>
+  </div>
+  <div class="nav-right">
+     <button>Sign up</button>
+     <button class="login">Log in</button>
+  </div>
+  </nav>
+
+  <section class="hero">
+    <h1>Discover the world's <br>top designers</h1>
+    <p>Explore work from the most talented and accomplished designers <br>ready to take on your next project</p>
+  </section>
+
+  <div class="search-box">
+    <input type="search" placeholder="What are you looking for?">
+    <div class="search-right">
+      <span>Shots <i class="ri-arrow-down-s-line"></i></span>
+      <i class="ri-search-line search-icon"></i>
+    </div>
+  </div>
+
+  <div class="trending">
+    <span class="heading">Trending searches</span>
+    <span>landing page</span>
+    <span>e-commerce</span>
+    <span>mobile app</span>
+    <span>logo design</span>
+    <span>dashboard</span>
+    <span>icons</span>
+  </div>
+
+  <div class="menu-line">
+    <div class="drop-box">
+      <button class="drop-btn popular">Popular <i class="ri-arrow-down-s-line"></i></button>
+      <div class="drop-menu">
+        <p>Popular</p>
+        <p>New and Noteworthy</p>
+        <p>Marketplace</p>
+      </div>
+    </div>
+    <div class="center-menu">
+      <span class="discover">discover</span>
+      <span>animation</span>
+      <span>branding</span>
+      <span>illustration</span>
+      <span>mobile</span>
+      <span>print</span>
+      <span>product design</span>
+      <span>typography</span>
+      <span>web design</span>
+    </div>
+    <div class="drop-box filter-box">
+      <button class="drop-btn filter"><i class="ri-filter-3-line"></i> Filters</button>
+      <div class="drop-menu">
+        <p>Tags</p>
+        <p>Color</p>
+        <p>Timeframe</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="cards">
+    <div class="card">
+    <div class="card-pic">
+        <img src="https://cdn.dribbble.com/userupload/18907024/file/original-5e2099f7a0dfc8a56da9dea27c01efd0.jpg?format=webp&resize=1200x900&vertical=center" alt="">
+        <div class="bottom"><h3>Fitness and step coun..</h3><div><i class="ri-heart-3-line"></i><i class="ri-bookmark-line"></i></div></div>
+      </div>
+      <div class="card-info">
+        <div class="designer"><img src="https://cdn.dribbble.com/users/6454839/avatars/small/a615730b861d93eaebc6a7c1ec276489.jpg?1622535470" alt=""><h4>Upnow Studio</h4><span class="tag">PRO</span></div>
+        <div class="stats"><i class="ri-heart-3-fill heart"></i> 31 <i class="ri-eye-fill"></i> 6.6k</div>
+    </div>
+    </div>
+
+    <div class="card">
+      <div class="card-pic">
+        <video src="https://cdn.dribbble.com/userupload/18911729/file/original-31b3d222d1c9ab101d5d197eb36b672a.mp4" autoplay loop muted></video>
+        <div class="bottom"><h3>Hero 3D and Anima...</h3><div><i class="ri-heart-3-line"></i><i class="ri-bookmark-line"></i></div></div>
+      </div>
+      <div class="card-info">
+        <div class="designer"><img src="https://cdn.dribbble.com/users/14228077/avatars/small/0ddad37879c5ad169f685c663beba922.png?1693571474" alt=""><h4>FANCY</h4><span class="tag">TEAM</span></div>
+        <div class="stats"><i class="ri-heart-3-fill heart"></i> 31 <i class="ri-eye-fill"></i> 6.6k</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-pic">
+        <img src="https://cdn.dribbble.com/userupload/18901622/file/original-3ea38dfb1ce6061d88bea856bc45c1c9.jpg?format=webp&resize=400x300&vertical=center" alt="">
+        <div class="bottom"><h3>Liverage Crypto trading...</h3><div><i class="ri-heart-3-line"></i><i class="ri-bookmark-line"></i></div></div>
+      </div>
+    <div class="card-info">
+        <div class="designer"><img src="https://cdn.dribbble.com/users/1043230/avatars/small/092502a9a3cea1c44dd5e5f9939430b4.png?1540212885" alt=""><h4>Extej UI UX Design...</h4><span class="tag">PRO</span></div>
+        <div class="stats"><i class="ri-heart-3-fill heart"></i> 31 <i class="ri-eye-fill"></i> 6.6k</div>
+    </div>
+    </div>
+
+    <div class="card">
+    <div class="card-pic">
+        <img src="https://cdn.dribbble.com/userupload/18916825/file/still-56dc65e9d214a0ab95778b11745b4a77.png?format=webp&resize=400x300&vertical=center" alt="">
+    <div class="bottom"><h3>Plexo</h3><div><i class="ri-heart-3-line"></i><i class="ri-bookmark-line"></i></div></div>
+    </div>
+    <div class="card-info">
+    <div class="designer"><img src="https://cdn.dribbble.com/users/11502486/avatars/small/a8456497e26e27118763af6fc5b5fbcc.png?1650726363" alt=""><h4>Emote</h4><span class="tag">TEAM</span></div>
+    <div class="stats"><i class="ri-heart-3-fill heart"></i> 31 <i class="ri-eye-fill"></i> 6.6k</div>
+    </div>
+    </div>
+
+    <div class="card">
+      <div class="card-pic">
+        <img src="https://cdn.dribbble.com/userupload/18860878/file/original-bb09066c4b66752294e2c8d69ee7eab7.png?format=webp&resize=400x300&vertical=center" alt="">
+        <div class="bottom"><h3>Altecho-Webdesign</h3><div><i class="ri-heart-3-line"></i><i class="ri-bookmark-line"></i></div></div>
+      </div>
+      <div class="card-info">
+        <div class="designer"><img src="https://cdn.dribbble.com/users/1211065/avatars/small/b81496bc4bb212547959f523d2146f27.png?1718745884" alt=""><h4>Victa Ville</h4><span class="tag">PRO</span></div>
+        <div class="stats"><i class="ri-heart-3-fill heart"></i> 31 <i class="ri-eye-fill"></i> 6.6k</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-pic">
+        <img src="https://cdn.dribbble.com/userupload/15858473/file/original-4b3c43159ee3f725177f53d844da029e.png?format=webp&resize=400x300&vertical=center" alt="">
+        <div class="bottom"><h3>Fitness and step coun..</h3><div><i class="ri-heart-3-line"></i><i class="ri-bookmark-line"></i></div></div>
+      </div>
+      <div class="card-info">
+        <div class="designer"><img src="https://cdn.dribbble.com/users/1210294/avatars/small/bd55d9caacc12da3b44d12363637c097.png?1716388700" alt=""><h4>Bonsai</h4><span class="tag">PRO</span></div>
+        <div class="stats"><i class="ri-heart-3-fill heart"></i> 31 <i class="ri-eye-fill"></i> 6.6k</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-pic">
+        <img src="https://cdn.dribbble.com/userupload/18865610/file/original-12d4aa04f52edb097fb1c7c7afd299be.jpg?format=webp&resize=400x300&vertical=center" alt="">
+        <div class="bottom"><h3>Doverange.</h3><div><i class="ri-heart-3-line"></i><i class="ri-bookmark-line"></i></div></div>
+      </div>
+      <div class="card-info">
+        <div class="designer"><img src="https://cdn.dribbble.com/users/22136/avatars/small/9ab8f67def79c1b8c442ee1874999148.jpg?1411082459" alt=""><h4>Type08(alen pavlovic)</h4><span class="tag">PRO</span></div>
+        <div class="stats"><i class="ri-heart-3-fill heart"></i> 31 <i class="ri-eye-fill"></i> 6.6k</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-pic">
+        <img src="https://cdn.dribbble.com/userupload/18745258/file/original-d639b12b53f0aaff20ebde03f9e8f566.png?format=webp&resize=400x300&vertical=center" alt="">
+        <div class="bottom"><h3>Financial Mobile App</h3><div><i class="ri-heart-3-line"></i><i class="ri-bookmark-line"></i></div></div>
+      </div>
+      <div class="card-info">
+        <div class="designer"><img src="https://cdn.dribbble.com/users/4949363/avatars/small/606bb85ee728fd3d78bbddf7e70b3901.jpg?1676454777" alt=""><h4>Ronus IT|UI UX Tec..</h4><span class="tag">PRO</span></div>
+        <div class="stats"><i class="ri-heart-3-fill heart"></i> 31 <i class="ri-eye-fill"></i> 6.6k</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-pic">
+        <img src="https://cdn.dribbble.com/userupload/18827550/file/still-de60b218b87ac00cf7cfe46096701d1e.png?format=webp&resize=400x300&vertical=center" alt="">
+        <div class="bottom"><h3>Animated Landing Page....</h3><div><i class="ri-heart-3-line"></i><i class="ri-bookmark-line"></i></div></div>
+      </div>
+      <div class="card-info">
+        <div class="designer"><img src="https://cdn.dribbble.com/users/14095940/avatars/small/e584c0a059b6c7c4f4c23852153e5521.png?1669730203" alt=""><h4>Bato</h4><span class="tag">TEAM</span></div>
+        <div class="stats"><i class="ri-heart-3-fill heart"></i> 31 <i class="ri-eye-fill"></i> 6.6k</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-pic">
+        <img src="https://cdn.dribbble.com/userupload/18911411/file/original-d7cfc941b6d908e23895ee6fb3e9864f.jpg?format=webp&resize=400x300&vertical=center" alt="">
+        <div class="bottom"><h3>Finanace Logo</h3><div><i class="ri-heart-3-line"></i><i class="ri-bookmark-line"></i></div></div>
+      </div>
+      <div class="card-info">
+        <div class="designer"><img src="https://cdn.dribbble.com/users/4438388/avatars/small/ac894a88fa8acddc8b563c266c78df08.jpg?1708976300" alt=""><h4>Jovel Ahmed</h4><span class="tag">PRO</span></div>
+        <div class="stats"><i class="ri-heart-3-fill heart"></i> 31 <i class="ri-eye-fill"></i> 6.6k</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-pic">
+        <img src="https://cdn.dribbble.com/userupload/18851563/file/original-3f5d517b52e3e5c9918aa6f29414e487.jpg?format=webp&resize=400x300&vertical=center" alt="">
+        <div class="bottom"><h3>Rapid Rabbit Logo</h3><div><i class="ri-heart-3-line"></i><i class="ri-bookmark-line"></i></div></div>
+      </div>
+      <div class="card-info">
+        <div class="designer"><img src="https://cdn.dribbble.com/users/46501/avatars/small/4d393ff0e50f52d72be6a37eeaaefcf6.jpg?1464102214" alt=""><h4>Levi Lowell</h4><span class="tag">PRO</span></div>
+        <div class="stats"><i class="ri-heart-3-fill heart"></i> 31 <i class="ri-eye-fill"></i> 6.6k</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-pic">
+        <img src="https://cdn.dribbble.com/userupload/18869949/file/original-9407889cf2190177eafb7b2469647b8f.jpg?format=webp&resize=400x300&vertical=center" alt="">
+        <div class="bottom"><h3>Free Sample Pack|u......</h3><div><i class="ri-heart-3-line"></i><i class="ri-bookmark-line"></i></div></div>
+      </div>
+      <div class="card-info">
+        <div class="designer"><img src="https://cdn.dribbble.com/users/3954689/avatars/small/502c7cc4f5b1f6878438c9461aa1bcaa.jpg?1705035698" alt=""><h4>Ulysses Design Co.</h4><span class="tag">PRO</span></div>
+        <div class="stats"><i class="ri-heart-3-fill heart"></i> 31 <i class="ri-eye-fill"></i> 6.6k</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="signup">
+    <button>Sign up to continue</button>
+  </div>
+
+  <div class="slider">
+    <div class="logo-row">
+      <img src="https://cdn.prod.website-files.com/63c3f1995d4c3581bbc944b5/63c418ce9f1b45e141bf28b5_client-logo-03.svg" alt="">
+      <img src="https://cdn.prod.website-files.com/63c3f1995d4c3581bbc944b5/63c418ce2c404b364300ba31_client-logo-04.svg" alt="">
+      <img src="https://cdn.prod.website-files.com/63c3f1995d4c3581bbc944b5/63c418cea9dabe252e43b0c0_client-logo-07.svg" alt="">
+      <img src="https://cdn.prod.website-files.com/63c3f1995d4c3581bbc944b5/63c418cea9dabef95143b0c1_client-logo-06.svg" alt="">
+      <img src="https://cdn.prod.website-files.com/63c3f1995d4c3581bbc944b5/63c418af3b2b766cebaba02d_client-logo-01.svg" alt="">
+      <img src="https://cdn.prod.website-files.com/63c3f1995d4c3581bbc944b5/63c418ce6a0062cf2d279e35_client-logo-02.svg" alt="">
+    </div>
+    <div class="logo-row">
+      <img src="https://cdn.prod.website-files.com/63c3f1995d4c3581bbc944b5/63c418ce9f1b45e141bf28b5_client-logo-03.svg" alt="">
+      <img src="https://cdn.prod.website-files.com/63c3f1995d4c3581bbc944b5/63c418ce2c404b364300ba31_client-logo-04.svg" alt="">
+      <img src="https://cdn.prod.website-files.com/63c3f1995d4c3581bbc944b5/63c418cea9dabe252e43b0c0_client-logo-07.svg" alt="">
+      <img src="https://cdn.prod.website-files.com/63c3f1995d4c3581bbc944b5/63c418cea9dabef95143b0c1_client-logo-06.svg" alt="">
+      <img src="https://cdn.prod.website-files.com/63c3f1995d4c3581bbc944b5/63c418af3b2b766cebaba02d_client-logo-01.svg" alt="">
+      <img src="https://cdn.prod.website-files.com/63c3f1995d4c3581bbc944b5/63c418ce6a0062cf2d279e35_client-logo-02.svg" alt="">
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-top">
+      <img src="https://imgs.search.brave.com/tzqnRkMQpFVWf-c1-1PAf9NfEGmYTLBsnj2I_GlTsz4/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9sb2dv/cy13b3JsZC5uZXQv/d3AtY29udGVudC91/cGxvYWRzLzIwMjMv/MDkvRHJpYmJibGUt/TG9nby01MDB4Mjgx/LnBuZw" alt="">
+      <a href="#">For designers</a>
+      <a href="#">Hire talent</a>
+      <a href="#">Inspiration</a>
+      <a href="#">Advertising</a>
+      <a href="#">Blog</a>
+      <a href="#">About</a>
+      <a href="#">Careers</a>
+      <a href="#">Support</a>
+    </div>
+    <div class="footer-bottom">
+      <div>
+        <span>2025 Dribble</span>
+        <a href="#">Terms</a>
+        <a href="#">Privacy</a>
+        <a href="#">Cookies</a>
+      </div>
+      <div>
+        <a href="#">Jobs</a>
+        <a href="#">Designers</a>
+        <a href="#">Freelancers</a>
+        <a href="#">Tags</a>
+        <a href="#">Places</a>
+        <a href="#">Resources</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
